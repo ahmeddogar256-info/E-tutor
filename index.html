@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-tutor Services</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Falling Elements -->
+<div id="fall-left"></div>
+<div id="fall-right"></div>
+
+<div class="main-box" id="screen">
+
+    <!-- FIRST PAGE - LOGIN / CREATE ACCOUNT -->
+    <div class="card" id="startPage">
+        <h2>Welcome to E-Tutor</h2>
+        <button onclick="showLogin()">Login</button>
+        <button onclick="showCreateAcc()">Create Account</button>
+        <p class="founder-note">Founder Login → <b>Username:</b> ahmad123 | <b>Password:</b> ahmad123</p>
+    </div>
+
+    <!-- LOGIN SCREEN -->
+    <div class="card" id="loginPage">
+        <h2>Login</h2>
+        <input type="text" id="loginUser" placeholder="Username">
+        <input type="password" id="loginPass" placeholder="Password">
+        <button onclick="login()">Confirm</button>
+        <button onclick="backHome()">Back</button>
+        <p id="loginError" class="error"></p>
+    </div>
+
+    <!-- CREATE ACCOUNT PAGE -->
+    <div class="card" id="createPage">
+        <h2>Create Account</h2>
+        <input type="text" id="newUser" placeholder="Username">
+        <input type="password" id="newPass" placeholder="Password">
+        <button onclick="createAccount()">Create</button>
+        <button onclick="backHome()">Back</button>
+    </div>
+
+    <!-- AFTER LOGIN -->
+    <div class="card" id="roleSelect">
+        <h2>Join as</h2>
+        <button onclick="selectRole('Student')">Student</button>
+        <button onclick="selectRole('Mentor')">Mentor</button>
+    </div>
+
+    <!-- ENTER EMAIL -->
+    <div class="card grey" id="emailPage">
+        <h2>Enter Your Email</h2>
+        <input type="email" id="emailInput" placeholder="example@gmail.com">
+        <button onclick="submitEmail()">Confirm Email</button>
+        <button onclick="goBack(roleSelect)">Back</button>
+    </div>
+
+    <!-- JOIN CONFIRMATION -->
+    <div class="card red" id="joinedPage">
+        <h2 id="joinedText"></h2>
+        <button onclick="goCreateDetails()">Continue</button>
+    </div>
+
+
+    <!-- COLLECT PERSONAL DETAILS STAGE -->
+    <div class="card blue" id="detailsPage">
+        <h2>Create Profile</h2>
+        <input type="text" id="pName" placeholder="Full Name">
+        <input type="tel" id="pPhone" placeholder="+92XXXXXXXXXX">
+        <input type="email" id="pEmail" placeholder="Email">
+        <input type="text" id="pAddress" placeholder="Address">
+
+        <div id="extraFields"></div>
+
+        <button onclick="nextStage()">Next</button>
+    </div>
+
+
+    <!-- STUDENT INFORMATION FORM -->
+    <div class="card skyblue" id="studentForm">
+        <h2>Student Information</h2>
+        <input type="text" id="sName" placeholder="Name">
+        <input type="tel" id="sPhone" placeholder="+92XXXXXXXXXXX">
+        <input type="email" id="sEmail" placeholder="Email">
+        <input type="text" id="sClass" placeholder="Class">
+        <input type="number" id="sAge" placeholder="Age (Min 5)">
+        <input type="text" id="sAddress" placeholder="Address">
+        <p class="note">💡 Bulb will fall — click it to blow it!</p>
+        <button onclick="showPink()">Next</button>
+    </div>
+
+    <!-- BULB DISPLAY -->
+    <div id="bulbArea">
+        <span id="bulb">💡</span><span id="hand">🖐</span>
+    </div>
+
+
+    <!-- SERVICE CHOICE -->
+    <div class="card pink" id="choicePage">
+        <h2>Select Service</h2>
+        <button onclick="goOnline()">Online Lecture</button>
+        <button onclick="goNotes()">Notes</button>
+        <button onclick="goHomeTeach()">Teaching At Home</button>
+    </div>
+
+
+    <!-- METHOD SELECTION FOR ONLINE -->
+    <div class="card black" id="methodPage">
+        <h2>Teacher Will Contact You Through</h2>
+        <button onclick="goSummary()">WhatsApp</button>
+        <button onclick="goSummary()">Zoom</button>
+        <button onclick="goSummary()">Skype</button>
+        <button onclick="goHomeTeach()">Teach At Home</button>
+    </div>
+
+
+    <!-- FINAL SUMMARY -->
+    <div class="card black" id="summaryPage">
+        <h2>Order Summary</h2>
+        <p id="sum"></p>
+        <div class="yellowBox">
+            <h3>Select Payment Method</h3>
+            <button onclick="payOnline()">Online</button>
+            <button onclick="payCard()">Card</button>
+        </div>
+    </div>
+
+
+    <!-- ONLINE PAYMENT -->
+    <div class="card green" id="onlineSuccess">
+        <h2>THANKS FOR VISITING E-TUTOR</h2>
+        <p>Easypaisa: 000000000000</p>
+        <p>Jazzcash: 000000000000</p>
+        <p>UBL: 00000000000</p>
+        <button onclick="restart()">Start Again</button>
+    </div>
+
+
+    <!-- CARD PAYMENT -->
+    <div class="card yellow" id="cardPay">
+        <h2>Enter Card Information</h2>
+        <input type="text" placeholder="Name On Card">
+        <input type="text" placeholder="Address">
+        <input type="tel" placeholder="+92XXXXXXXXXXX">
+        <input type="email" placeholder="Email">
+        <button onclick="completeCard()">Confirm Payment</button>
+    </div>
+
+
+    <!-- ORDER COMPLETION -->
+    <div class="card green" id="orderPlaced">
+        <h2>ORDER PLACED SUCCESSFULLY</h2>
+        <p>📧 Check your email. Tutor details sent.</p>
+        <button onclick="restart()">Start New Request</button>
+    </div>
+
+
+
+    <!-- MENTOR REGISTRATION -->
+    <div class="card brown" id="mentorForm">
+        <h2>Mentor Registration</h2>
+        <input type="text" id="mName" placeholder="Name">
+        <input type="number" id="mAge" placeholder="Age">
+        <input type="text" id="mAddress" placeholder="Address">
+        <input type="tel" id="mPhone" placeholder="+92XXXXXXXXXXX">
+        <input type="email" id="mEmail" placeholder="Email">
+        <input type="text" id="mCNIC" placeholder="12345-1234567-1">
+        <input type="text" id="mQual" placeholder="Qualification">
+        <input type="text" id="mInst" placeholder="Institute">
+        <button onclick="mentorNext()">Next</button>
+    </div>
+
+
+    <div class="card gold" id="mentorPay">
+        <h2>Mentor Payment</h2>
+        <input type="text" placeholder="Bank Account">
+        <input type="text" placeholder="Jazzcash">
+        <input type="text" placeholder="Easypaisa">
+        <button onclick="uploadPic()">Upload Picture</button>
+    </div>
+
+
+    <div class="card" id="uploadScreen">
+        <h2>Upload Profile Picture</h2>
+        <input type="file" id="mentPic" accept="image/*">
+        <button onclick="finishMentor()">Done</button>
+    </div>
+
+
+    <div class="card charcoal" id="mentorFinal">
+        <h2>🎉 Welcome To E-Tutor Mentor Family</h2>
+        <p>Your profile will be public in 48 hrs.</p>
+        <button onclick="restart()">Start New</button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

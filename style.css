@@ -1,0 +1,47 @@
+body{
+    background:#2E8B57 url("bg.png") center/cover no-repeat;
+    display:flex;justify-content:center;align-items:center;
+    height:100vh;margin:0;font-family:calibri;
+}
+.main-box{width:450px;text-align:center}
+.card{
+    display:none;background:white;padding:20px;border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,.5);
+}
+.card input{width:90%;padding:10px;margin-top:10px;border-radius:10px;border:1px solid #888}
+button{
+    padding:10px 20px;border:none;border-radius:10px;margin-top:10px;
+    background:#006600;color:white;font-weight:bold;cursor:pointer;
+}
+.grey{background:#ccc}
+.red{background:#c40000;color:white}
+.blue{background:#1b73b9;color:white}
+.skyblue{background:#3caaf7;color:#fff}
+.pink{background:#ff72c6;color:black}
+.black{background:#111;color:white}
+.green{background:#7fffd4}
+.brown{background:#6e4b23;color:white}
+.gold{background:#b79300;color:black}
+.yellow{background:#ffd700}
+.yellowBox{
+    background:#ffd700;padding:12px;margin-top:15px;
+    border-radius:10px;color:black;
+}
+.founder-note{font-size:13px;color:black}
+.error{color:yellow;font-weight:bold}
+#bulbArea{display:none;margin-top:10px;font-size:35px}
+#bulb{cursor:pointer}
+#hand{opacity:0;transition:.5s}
+
+/* PAGE DISPLAY CONTROL */
+#startPage{display:block}
+
+/* Falling Items Left / Right */
+#fall-left,#fall-right{
+    position:absolute;top:-10%;width:100px;height:120%;pointer-events:none;
+}
+#fall-left{left:0} #fall-right{right:0}
+.fall{
+    position:absolute;font-size:45px;animation:drop 4s linear infinite;
+}
+@keyframes drop{0%{transform:translateY(-10%) rotate(0)}100%{transform:translateY(120vh) rotate(30deg)}}
